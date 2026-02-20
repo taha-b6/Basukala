@@ -2,6 +2,8 @@
 #define HASHTABLE_H
 
 #include <iostream>
+#include <string>
+#include <functional>
 #include <vector>  
 
 template<typename K, typename V>
@@ -56,24 +58,89 @@ public:
         delete[] table;
     }
     
-    void insert(const K& key, const V& value) {}
+    void insert(const K& key, const V& value) {
+        remove(key);
         
-    const V* get(const K& key) const {}
+        int index = hashFunction(key);
+        while (table[index] != nullptr && !table[index]->isDeleted) {
+            index = (index + 1) % capacity;
+        }
+        
+        if (table[index] == nullptr) {
+            table[index] = new HashNode(key, value);
+        } else {
+            table[index]->key = key;
+            table[index]->value = value;
+            table[index]->isDeleted = false;
+        }
+        size++;
+    }
     
-    bool contains(const K& key) const {}
+    const V* get(const K& key) const {
+        int index = findIndex(key);
+        if (index != -1) {
+            return &(table[index]->value);
+        }
+        return nullptr;
+    }
     
-    bool remove(const K& key) {}
+    bool contains(const K& key) const {
+        return findIndex(key) != -1;
+    }
     
-    std::vector<V> getValues() const {}
+    bool remove(const K& key) {
+        int index = findIndex(key);
+        if (index != -1) {
+            table[index]->isDeleted = true;
+            size--;
+            return true;
+        }
+        return false;
+    }
     
-    std::vector<K> getKeys() const {}
+    std::vector<V> getValues() const {
+        std::vector<V> values;
+        for (int i = 0; i < capacity; i++) {
+            if (table[i] != nullptr && !table[i]->isDeleted) {
+                values.push_back(table[i]->value);
+            }
+        }
+        return values;
+    }
     
-    void clear() {}
+    std::vector<K> getKeys() const {
+        std::vector<K> keys;
+        for (int i = 0; i < capacity; i++) {
+            if (table[i] != nullptr && !table[i]->isDeleted) {
+                keys.push_back(table[i]->key);
+            }
+        }
+        return keys;
+    }
     
-    int getSize() const {}
-    bool isEmpty() const {}
+    void clear() {
+        for (int i = 0; i < capacity; i++) {
+            if (table[i] != nullptr) {
+                delete table[i];
+                table[i] = nullptr;
+            }
+        }
+        size = 0;
+    }
     
-    void displayStats() const {}
+    int getSize() const { 
+        return size; 
+    }
+    bool isEmpty() const { 
+        return size == 0; 
+    }
+    
+    void displayStats() const {
+        std::cout << "HashTable Stats:\n";
+        std::cout << "  Elements: " << size << "\n";
+        std::cout << "  Capacity: " << capacity << "\n";
+        std::cout << "  Load Factor: " << (double)size / capacity << "\n";
+    }
 };
 
 #endif
