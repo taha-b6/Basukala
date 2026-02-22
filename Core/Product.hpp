@@ -39,6 +39,15 @@ public:
     int getSalesCount() const;
     std::string getCategory() const;
 
+//==================================================================================//
+//                                  OTHER METHODS                                   //
+//==================================================================================//
+
+    void setStock(int newStock);
+    void incrementSales(int count);
+    void display() const;
+    std::string getFileData() const;
+
 };
 
 #endif
