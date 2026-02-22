@@ -28,6 +28,9 @@ private:
 
     Node<T>* root;
 
+//==============================================================================//
+//                                INSERT METHOD                                 //
+//==============================================================================//
 
     Node<T>* insert(Node<T>* node, T value){
         if (node == nullptr) return new Node<T>(value);
@@ -37,6 +40,10 @@ private:
             node->right = insert(node->right, value);
         return node;
     }
+
+//==============================================================================//
+//                                SEARCH METHOD                                 //
+//==============================================================================//
  
     Node<T>* search(Node<T>* node, std::string name){
         if (node == nullptr || node->data.getName() == name)
@@ -46,23 +53,64 @@ private:
         return search(node->right, name);
     }
 
+//==============================================================================//
+//                               MINIMUM METHOD                                 //
+//==============================================================================//
+
         Node<T>* findMin(Node<T>* node){
         while (node && node->left != nullptr) node = node->left;
         return node;
     }
 
-    
+//==============================================================================//
+//                                REMOVE METHOD                                 //
+//==============================================================================//
+
+        Node<T>* remove(Node<T>* node, std::string name){
+        if (node == nullptr) return nullptr;
+        if (name < node->data.getName())
+            node->left = remove(node->left, name);
+        else if (name > node->data.getName())
+            node->right = remove(node->right, name);
+        else {
+            if (node->left == nullptr) {
+                Node<T>* temp = node->right;
+                delete node;
+                return temp;
+            } else if (node->right == nullptr) {
+                Node<T>* temp = node->left;
+                delete node;
+                return temp;
+            }
+            Node<T>* temp = findMin(node->right);
+            node->data = temp->data;
+            node->right = remove(node->right, temp->data.getName());
+        }
+        return node;
+    }
+
 public:
+
+//=================================================================
 
     BST() : root(nullptr){}
 
+//=================================================================
 
     void insert(T value){ root = insert(root, value); }
 
+//=================================================================
 
     T* search(std::string name){
         Node<T>* result = search(root, name);
         return (result != nullptr) ? &(result->data) : nullptr;
     }
+
+//=================================================================
+
+    void remove(std::string name){ root = remove(root, name); }
+
+//=================================================================
+
 };
 #endif
