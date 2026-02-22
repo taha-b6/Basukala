@@ -38,7 +38,14 @@ private:
         return node;
     }
  
-
+    Node<T>* search(Node<T>* node, std::string name){
+        if (node == nullptr || node->data.getName() == name)
+            return node;
+        if (name < node->data.getName())
+            return search(node->left, name);
+        return search(node->right, name);
+    }
+    
 public:
 
     BST() : root(nullptr){}
