@@ -44,3 +44,9 @@ std::string Product::getFileData() const{
            std::to_string(stock) + "," + category + "," + std::to_string(salesCount);
 }
 
+//==================================================================================//
+//                                    OPERATORS                                     //
+//==================================================================================//
+
+bool Product::operator<(const Product& other) const { return this->name < other.name; }
+bool Product::operator>(const Product& other) const { return this->name > other.name; }
