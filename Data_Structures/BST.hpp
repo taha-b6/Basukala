@@ -122,5 +122,11 @@ public:
 
 //=================================================================
 
+    void displayAll(){
+        if (root == nullptr) { std::cout << "Tree is empty!" << std::endl; return; }
+        displayInOrder(root);
+    }
+
+//=================================================================
 };
 #endif
