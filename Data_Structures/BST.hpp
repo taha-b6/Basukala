@@ -99,6 +99,22 @@ private:
         node->data.display();
         displayInOrder(node->right);
     }
+
+//==============================================================================//
+//                                FILE  METHOD                                  //
+//==============================================================================//
+
+        void saveInOrder(Node<T>* node, std::ofstream& file){
+        if (node == nullptr) return;
+        saveInOrder(node->left, file);
+        
+        // داده‌ها را با فرمت CSV (جدا شده با کاما) در فایل می‌نویسیم
+        // فرض می‌کنیم کلاس Product متد getFileData() دارد که رشته‌ای مثل "101,Laptop,..." برمی‌گرداند
+        file << node->data.getFileData() << std::endl; 
+        
+        saveInOrder(node->right, file);
+    }
+    
 public:
 
 //=================================================================
