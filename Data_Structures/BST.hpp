@@ -89,6 +89,16 @@ private:
         return node;
     }
 
+//==============================================================================//
+//                               DISPLAY METHOD                                 //
+//==============================================================================//
+
+    void displayInOrder(Node<T>* node){
+        if (node == nullptr) return;
+        displayInOrder(node->left);
+        node->data.display();
+        displayInOrder(node->right);
+    }
 public:
 
 //=================================================================
