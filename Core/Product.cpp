@@ -20,3 +20,27 @@ int Product::getStock() const { return stock; }
 int Product::getSalesCount() const { return salesCount; }
 std::string Product::getCategory() const { return category; }
 
+//==================================================================================//
+//                                  OTHER METHODS                                   //
+//==================================================================================//
+
+void Product::setStock(int newStock) { stock = newStock; }
+void Product::incrementSales(int count) { salesCount += count; }
+
+void Product::display() const {
+    std::cout << "ID: " << std::left << std::setw(5) << id 
+              << "| Name: " << std::setw(15) << name 
+              << "| Price: " << std::setw(10) << price 
+              << "| Stock: " << std::setw(5) << stock 
+              << "| Sales: " << salesCount << std::endl;
+}
+
+//==================================================================================//
+//                                  FILE METHOD                                     //
+//==================================================================================//
+
+std::string Product::getFileData() const{
+    return std::to_string(id) + "," + name + "," + std::to_string(price) + "," + 
+           std::to_string(stock) + "," + category + "," + std::to_string(salesCount);
+}
+
