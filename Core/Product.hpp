@@ -48,6 +48,13 @@ public:
     void display() const;
     std::string getFileData() const;
 
+//==================================================================================//
+//                                    OPERATORS                                     //
+//==================================================================================//
+
+    bool operator<(const Product& other) const;
+    bool operator>(const Product& other) const;
+
 };
 
 #endif
