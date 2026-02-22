@@ -45,6 +45,12 @@ private:
             return search(node->left, name);
         return search(node->right, name);
     }
+
+        Node<T>* findMin(Node<T>* node){
+        while (node && node->left != nullptr) node = node->left;
+        return node;
+    }
+
     
 public:
 
