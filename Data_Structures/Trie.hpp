@@ -49,8 +49,35 @@ public:
         current->isEndOfWord = true;
     }
 
+//========================================================================================//
+//                                                                                        //
+//========================================================================================//
 
+    void suggestHelper(TrieNode* current, std::string prefix, std::vector<std::string>& results){
+        if (current->isEndOfWord) {
+            results.push_back(prefix);
+        }
+        for (auto const& [ch, node] : current->children) {
+            suggestHelper(node, prefix + ch, results);
+        }
+    }
 
+//========================================================================================//
+//                                                                                        //
+//========================================================================================//
+
+    std::vector<std::string> getSuggestions(std::string prefix){
+        std::vector<std::string> results;
+        TrieNode* current = root;
+        for (char c : prefix) {
+            if (current->children.find(c) == current->children.end()) {
+                return results; // هیچ پیشنهادی پیدا نشد
+            }
+            current = current->children[c];
+        }
+        suggestHelper(current, prefix, results);
+        return results;
+    }
 
 };
 
