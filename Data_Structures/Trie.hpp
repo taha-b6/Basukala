@@ -34,6 +34,24 @@ public:
 
     Trie(){ root = new TrieNode(); }
 
+//========================================================================================//
+//                                                                                        //
+//========================================================================================//
+
+    void insert(std::string key){
+        TrieNode* current = root;
+        for (char c : key) {
+            if (current->children.find(c) == current->children.end()) {
+                current->children[c] = new TrieNode();
+            }
+            current = current->children[c];
+        }
+        current->isEndOfWord = true;
+    }
+
+
+
+
 };
 
 
