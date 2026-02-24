@@ -83,3 +83,50 @@ void ProductManager::showAllProducts(){
     showCategory("Market");
     showCategory("Book");
 }
+
+//=========================================================================================================//
+//                                             SAVE TO FILE METHOD                                         //
+//=========================================================================================================//
+
+void ProductManager::saveToFile(const std::string& filename){
+    std::ofstream file(filename);
+    if (file.is_open()) {
+        digitalTree.saveAll(file);
+        clothingTree.saveAll(file);
+        beautyTree.saveAll(file);
+        marketTree.saveAll(file);
+        bookTree.saveAll(file);
+        file.close();
+        std::cout << "Inventory saved to " << filename << " successfully.\n";
+    }
+}
+
+//=========================================================================================================//
+//                                            LOAD FROM FILE METHOD                                        //
+//=========================================================================================================//
+
+void ProductManager::loadFromFile(const std::string& filename){
+    std::ifstream file(filename);
+    if (!file.is_open()) return;
+
+    std::string line;
+    while (std::getline(file, line)) {
+        if (line.empty()) continue;
+        std::stringstream ss(line);
+        std::string idStr, name, priceStr, stockStr, cat, salesStr;
+
+        std::getline(ss, idStr, ',');
+        std::getline(ss, name, ',');
+        std::getline(ss, priceStr, ',');
+        std::getline(ss, stockStr, ',');
+        std::getline(ss, cat, ',');
+        std::getline(ss, salesStr, ',');
+
+        addProduct(std::stoi(idStr), name, std::stod(priceStr), std::stoi(stockStr), cat);
+
+        Product* p = findProductByName(name);
+        if (p) p->incrementSales(std::stoi(salesStr));
+    }
+    file.close();
+    std::cout << "Inventory loaded from " << filename << ".\n";
+}
