@@ -37,3 +37,18 @@ void ProductManager::removeProduct(std::string name, std::string category){
     BST<Product>* targetTree = getTreeByCategory(category);
     if (targetTree) targetTree->remove(name);
 }
+
+//=========================================================================================================//
+//                                            NAME SEARCH METHOD                                           //
+//=========================================================================================================//
+
+Product* ProductManager::findProductByName(std::string name){
+    Product* p = nullptr;
+    if ((p = digitalTree.search(name))) return p;
+    if ((p = clothingTree.search(name))) return p;
+    if ((p = beautyTree.search(name))) return p;
+    if ((p = marketTree.search(name))) return p;
+    if ((p = bookTree.search(name))) return p;
+    return nullptr;
+}
+
