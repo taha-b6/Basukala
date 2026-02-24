@@ -31,10 +31,13 @@ public:
     Product* findProductByName(std::string name);
     std::vector<std::string> getSearchSuggestions(std::string prefix);
     
+    
     void showCategory(std::string category);
     void showAllProducts();
 
 
+    void saveToFile(const std::string& filename);
+    void loadFromFile(const std::string& filename);
 };
 
 #endif
