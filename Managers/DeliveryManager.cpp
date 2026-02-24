@@ -77,3 +77,39 @@ void DeliveryManager::findShortestPath(std::string startCity, std::string endCit
 //=========================================================================================================//
 //                                                                                                         //
 //=========================================================================================================//
+
+void DeliveryManager::setupMap(){
+
+    map.addCity("Bimsy");
+    map.addCity("Garoua"); 
+    map.addCity("Debrecen");
+    map.addCity("Lae"); 
+    map.addCity("Merribell"); 
+    map.addCity("Wimble");
+    map.addCity("Aguascalientes"); 
+    map.addCity("Froli"); 
+    map.addCity("Tainan");
+    map.addCity("Honiara"); 
+    map.addCity("Twinklehollow"); 
+    map.addCity("Trinkleby");
+
+    map.addRoute("Garoua", "Bimsy", 2);
+    map.addRoute("Garoua", "Wimble", 5);
+    map.addRoute("Bimsy", "Debrecen", 5);
+    map.addRoute("Debrecen", "Trinkleby", 3);
+    map.addRoute("Debrecen", "Twinklehollow", 4);
+    map.addRoute("Debrecen", "Honiara", 6);
+    map.addRoute("Debrecen", "Merribell", 4);
+    map.addRoute("Lae", "Merribell", 1);
+    map.addRoute("Merribell", "Wimble", 2);
+    map.addRoute("Merribell", "Aguascalientes", 3);
+    map.addRoute("Wimble", "Froli", 3);
+    map.addRoute("Wimble", "Aguascalientes", 5);
+    map.addRoute("Froli", "Aguascalientes", 4);
+    map.addRoute("Aguascalientes", "Tainan", 2);
+    map.addRoute("Aguascalientes", "Honiara", 4);
+    map.addRoute("Aguascalientes", "Twinklehollow", 10);
+    map.addRoute("Honiara", "Twinklehollow", 8);
+
+    std::cout << "Logistics Map correctly loaded with selected coordinates.\n";
+}
