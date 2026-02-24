@@ -29,7 +29,7 @@ public:
     void addProduct(int id, std::string name, double price, int stock, std::string category);
     void removeProduct(std::string name, std::string category);
     Product* findProductByName(std::string name);
-    
+    std::vector<std::string> getSearchSuggestions(std::string prefix);
     
     void showCategory(std::string category);
     void showAllProducts();
