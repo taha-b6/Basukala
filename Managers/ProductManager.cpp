@@ -52,3 +52,34 @@ Product* ProductManager::findProductByName(std::string name){
     return nullptr;
 }
 
+//=========================================================================================================//
+//                                                                                                         //
+//=========================================================================================================//
+
+std::vector<std::string> ProductManager::getSearchSuggestions(std::string prefix){
+    return autocompleteSystem.getSuggestions(prefix);
+}
+
+//=========================================================================================================//
+//                                              DISPLAY METHOD                                             //
+//=========================================================================================================//
+
+void ProductManager::showCategory(std::string category){
+    BST<Product>* targetTree = getTreeByCategory(category);
+    if (targetTree) {
+        std::cout << "\n--- Category: " << category << " ---\n";
+        targetTree->displayAll();
+    }
+}
+
+//=========================================================================================================//
+//                                            DISPLAY METHOD(ALL)                                          //
+//=========================================================================================================//
+
+void ProductManager::showAllProducts(){
+    showCategory("Digital");
+    showCategory("Clothing");
+    showCategory("Beauty");
+    showCategory("Market");
+    showCategory("Book");
+}
