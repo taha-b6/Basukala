@@ -29,3 +29,11 @@ void ProductManager::addProduct(int id, std::string name, double price, int stoc
     }
 }
 
+//=========================================================================================================//
+//                                             REMOVING METHOD                                             //
+//=========================================================================================================//
+
+void ProductManager::removeProduct(std::string name, std::string category){
+    BST<Product>* targetTree = getTreeByCategory(category);
+    if (targetTree) targetTree->remove(name);
+}
