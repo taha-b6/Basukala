@@ -1,0 +1,31 @@
+#include "ProductManager.hpp"
+#include <iostream>
+#include <fstream>
+#include <sstream>
+
+//=========================================================================================================//
+//                                        CATEGORY SEARCH METHOD                                           //
+//=========================================================================================================//
+
+BST<Product>* ProductManager::getTreeByCategory(std::string category){
+    if (category == "Digital") return &digitalTree;
+    if (category == "Clothing") return &clothingTree;
+    if (category == "Beauty") return &beautyTree;
+    if (category == "Market") return &marketTree;
+    if (category == "Book") return &bookTree;
+    return nullptr;
+}
+
+//=========================================================================================================//
+//                                              ADDING METHOD                                              //
+//=========================================================================================================//
+
+void ProductManager::addProduct(int id, std::string name, double price, int stock, std::string category){
+    BST<Product>* targetTree = getTreeByCategory(category);
+    if (targetTree) {
+        Product newProd(id, name, price, stock, category);
+        targetTree->insert(newProd);
+        autocompleteSystem.insert(name);
+    }
+}
+
