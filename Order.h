@@ -1,0 +1,33 @@
+#ifndef ORDER_H
+#define ORDER_H
+
+#include <string>
+#include <vector>
+#include <memory>
+#include <ctime>
+
+enum OrderStatus {
+    ORDER_PENDING,
+    ORDER_PROCESSING,
+    ORDER_DELIVERED,
+    ORDER_CANCELLED
+};
+
+class Order {
+private:
+    static int nextOrderId;
+    
+    int orderId;
+    std::string username;
+    int userScore; 
+    double totalPrice;
+    std::string destinationCity;
+    std::time_t orderTime;
+    std::time_t deliveryTime;
+    OrderStatus status;
+    
+public:
+    Order(const std::string& username, int userScore, double totalPrice, const std::string& destinationCity);
+};
+
+#endif
