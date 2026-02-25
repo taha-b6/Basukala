@@ -61,3 +61,21 @@ void Order::markAsDelivered() {
 void Order::markAsCancelled() {
     status = ORDER_CANCELLED;
 }
+
+bool Order::operator<(const Order& other) const {
+    if (userScore != other.userScore) {
+        return userScore < other.userScore; 
+    }
+    return orderTime > other.orderTime; 
+}
+
+bool Order::operator>(const Order& other) const {
+    if (userScore != other.userScore) {
+        return userScore > other.userScore;
+    }
+    return orderTime < other.orderTime;
+}
+
+bool Order::operator==(const Order& other) const {
+    return orderId == other.orderId;
+}

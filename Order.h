@@ -41,6 +41,10 @@ public:
     void setStatus(OrderStatus newStatus);
     void markAsDelivered();
     void markAsCancelled();
+
+    bool operator<(const Order& other) const;  
+    bool operator>(const Order& other) const;  
+    bool operator==(const Order& other) const;
 };
 
 #endif
