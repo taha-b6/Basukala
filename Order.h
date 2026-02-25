@@ -54,6 +54,8 @@ public:
 
     std::string toString() const;
     std::string toFileString() const;
+
+    static std::shared_ptr<Order> fromFileString(const std::string& data);
 };
 
 #endif

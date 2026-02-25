@@ -84,24 +84,24 @@ void Order::displayOrderInfo() const {
     std::cout << "========================================\n";
     std::cout << "            ORDER #" << orderId << "\n";
     std::cout << "========================================\n";
-    std::cout << "Customer: " << username << "\n";
-    std::cout << "Customer Score: " << userScore << "\n";
-    std::cout << "Destination: " << destinationCity << "\n";
-    std::cout << "Total Price: $" << std::fixed << std::setprecision(2) << totalPrice << "\n";
+    std::cout << "👤 Customer: " << username << "\n";
+    std::cout << "⭐ Customer Score: " << userScore << "\n";
+    std::cout << "📍 Destination: " << destinationCity << "\n";
+    std::cout << "💰 Total Price: $" << std::fixed << std::setprecision(2) << totalPrice << "\n";
     
     std::string statusStr;
     switch (status) {
         case ORDER_PENDING: 
-            statusStr = "PENDING"; 
+            statusStr = "⏳ PENDING"; 
             break;
         case ORDER_PROCESSING: 
-            statusStr = "PROCESSING"; 
+            statusStr = "🔄 PROCESSING"; 
             break;
         case ORDER_DELIVERED: 
-            statusStr = "DELIVERED"; 
+            statusStr = "✅ DELIVERED"; 
             break;
         case ORDER_CANCELLED: 
-            statusStr = "CANCELLED"; 
+            statusStr = "❌ CANCELLED"; 
             break;
     }
     std::cout << "📦 Status: " << statusStr << "\n";
@@ -110,10 +110,10 @@ void Order::displayOrderInfo() const {
 }
 
 void Order::displayDeliveryInfo() const {
-    std::cout << "DELIVERY INFO - Order #" << orderId << "\n";
-    std::cout << "Customer: " << username << " (Score: " << userScore << ")\n";
-    std::cout << "Destination: " << destinationCity << "\n";
-    std::cout << "Total: $" << std::fixed << std::setprecision(2) << totalPrice << "\n";
+    std::cout << "🚚 DELIVERY INFO - Order #" << orderId << "\n";
+    std::cout << "👤 Customer: " << username << " (Score: " << userScore << ")\n";
+    std::cout << "📍 Destination: " << destinationCity << "\n";
+    std::cout << "💰 Total: $" << std::fixed << std::setprecision(2) << totalPrice << "\n";
 }
 
 void Order::displaySummary() const {
@@ -138,4 +138,9 @@ std::string Order::toFileString() const {
     oss << orderId << "|" << username << "|" << userScore << "|" << totalPrice << "|" << destinationCity << "|" << orderTime << "|" << deliveryTime << "|" << status << "|";
     
     return oss.str();
+}
+
+std::shared_ptr<Order> Order::fromFileString(const std::string& data) {
+    // hanoz niaz be camel codan darad vali baraye shoro nullptr return mikonad
+    return nullptr;
 }
