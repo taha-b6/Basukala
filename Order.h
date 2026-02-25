@@ -51,6 +51,9 @@ public:
     void displaySummary() const;
 
     double getWaitingTimeInHours() const;
+
+    std::string toString() const;
+    std::string toFileString() const;
 };
 
 #endif

@@ -126,3 +126,16 @@ double Order::getWaitingTimeInHours() const {
     double seconds = difftime(deliveryTime, orderTime);
     return seconds / 3600.0; 
 }
+
+std::string Order::toString() const {
+    std::ostringstream oss;
+    oss << "Order{id=" << orderId << ", user=" << username << ", score=" << userScore << ", destination=" << destinationCity << ", price=" << totalPrice;
+    return oss.str();
+}
+
+std::string Order::toFileString() const {
+    std::ostringstream oss;
+    oss << orderId << "|" << username << "|" << userScore << "|" << totalPrice << "|" << destinationCity << "|" << orderTime << "|" << deliveryTime << "|" << status << "|";
+    
+    return oss.str();
+}
