@@ -45,6 +45,10 @@ public:
     bool operator<(const Order& other) const;  
     bool operator>(const Order& other) const;  
     bool operator==(const Order& other) const;
+    
+    void displayOrderInfo() const;
+    void displayDeliveryInfo() const;
+    void displaySummary() const;
 };
 
 #endif

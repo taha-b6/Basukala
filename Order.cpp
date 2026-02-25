@@ -79,3 +79,44 @@ bool Order::operator>(const Order& other) const {
 bool Order::operator==(const Order& other) const {
     return orderId == other.orderId;
 }
+
+void Order::displayOrderInfo() const {
+    std::cout << "========================================\n";
+    std::cout << "            ORDER #" << orderId << "\n";
+    std::cout << "========================================\n";
+    std::cout << "Customer: " << username << "\n";
+    std::cout << "Customer Score: " << userScore << "\n";
+    std::cout << "Destination: " << destinationCity << "\n";
+    std::cout << "Total Price: $" << std::fixed << std::setprecision(2) << totalPrice << "\n";
+    
+    std::string statusStr;
+    switch (status) {
+        case ORDER_PENDING: 
+            statusStr = "PENDING"; 
+            break;
+        case ORDER_PROCESSING: 
+            statusStr = "PROCESSING"; 
+            break;
+        case ORDER_DELIVERED: 
+            statusStr = "DELIVERED"; 
+            break;
+        case ORDER_CANCELLED: 
+            statusStr = "CANCELLED"; 
+            break;
+    }
+    std::cout << "📦 Status: " << statusStr << "\n";
+    
+    std::cout << "----------------------------------------\n";
+}
+
+void Order::displayDeliveryInfo() const {
+    std::cout << "DELIVERY INFO - Order #" << orderId << "\n";
+    std::cout << "Customer: " << username << " (Score: " << userScore << ")\n";
+    std::cout << "Destination: " << destinationCity << "\n";
+    std::cout << "Total: $" << std::fixed << std::setprecision(2) << totalPrice << "\n";
+}
+
+void Order::displaySummary() const {
+
+    std::cout << "#" << orderId << " | " << username << " | Score: " << userScore << " | To: " << destinationCity << " | $" << std::fixed << std::setprecision(2) << totalPrice << "\n";
+}
