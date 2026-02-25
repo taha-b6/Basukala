@@ -46,3 +46,18 @@ OrderStatus Order::getStatus() const {
     return status;
 }
 
+void Order::setStatus(OrderStatus newStatus) {
+    status = newStatus;
+    if (newStatus == ORDER_DELIVERED) {
+        deliveryTime = std::time(nullptr);
+    }
+}
+
+void Order::markAsDelivered() {
+    status = ORDER_DELIVERED;
+    deliveryTime = std::time(nullptr);
+}
+
+void Order::markAsCancelled() {
+    status = ORDER_CANCELLED;
+}

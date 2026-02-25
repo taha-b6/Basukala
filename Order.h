@@ -37,6 +37,10 @@ public:
     std::time_t getOrderTime() const;
     std::time_t getDeliveryTime() const;
     OrderStatus getStatus() const;
+    
+    void setStatus(OrderStatus newStatus);
+    void markAsDelivered();
+    void markAsCancelled();
 };
 
 #endif
