@@ -120,3 +120,9 @@ void Order::displaySummary() const {
 
     std::cout << "#" << orderId << " | " << username << " | Score: " << userScore << " | To: " << destinationCity << " | $" << std::fixed << std::setprecision(2) << totalPrice << "\n";
 }
+
+double Order::getWaitingTimeInHours() const {
+    if (deliveryTime == 0) return 0.0;
+    double seconds = difftime(deliveryTime, orderTime);
+    return seconds / 3600.0; 
+}

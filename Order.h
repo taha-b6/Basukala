@@ -49,6 +49,8 @@ public:
     void displayOrderInfo() const;
     void displayDeliveryInfo() const;
     void displaySummary() const;
+
+    double getWaitingTimeInHours() const;
 };
 
 #endif
