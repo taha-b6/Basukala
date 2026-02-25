@@ -13,3 +13,36 @@ Order::Order(const std::string& username, int userScore, double totalPrice, cons
     orderTime = std::time(nullptr);
     deliveryTime = 0;
 }
+
+int Order::getOrderId() const {
+    return orderId;
+}
+
+std::string Order::getUsername() const {
+    return username;
+}
+
+int Order::getUserScore() const {
+    return userScore;
+}
+
+double Order::getTotalPrice() const {
+    return totalPrice;
+}
+
+std::string Order::getDestinationCity() const {
+    return destinationCity;
+}
+
+std::time_t Order::getOrderTime() const {
+    return orderTime;
+}
+
+std::time_t Order::getDeliveryTime() const {
+    return deliveryTime;
+}
+
+OrderStatus Order::getStatus() const {
+    return status;
+}
+

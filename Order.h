@@ -28,6 +28,15 @@ private:
     
 public:
     Order(const std::string& username, int userScore, double totalPrice, const std::string& destinationCity);
+    
+    int getOrderId() const;
+    std::string getUsername() const;
+    int getUserScore() const;
+    double getTotalPrice() const;
+    std::string getDestinationCity() const;
+    std::time_t getOrderTime() const;
+    std::time_t getDeliveryTime() const;
+    OrderStatus getStatus() const;
 };
 
 #endif
