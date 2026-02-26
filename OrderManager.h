@@ -20,9 +20,15 @@ private:
     
     int totalOrdersProcessed;
     double totalRevenue;
-
+    
+    bool validateOrder(const std::shared_ptr<Order>& order) const;
+    
 public:
     OrderManager();
+
+    bool processOrder(const std::shared_ptr<Order>& order);
+    bool processNextOrder();
+    void processAllOrders();
 };
 
 #endif

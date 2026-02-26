@@ -5,3 +5,114 @@
 #include <fstream>
 
 OrderManager::OrderManager() : totalOrdersProcessed(0), totalRevenue(0.0) {}
+
+bool OrderManager::validateOrder(const std::shared_ptr<Order>& order) const {
+    if (!order) {
+        std::cerr << "Error: Null order!\n";
+        return false;
+    }
+    
+    if (order->getProducts().empty()) {
+        std::cerr << "Error: Order has no products!\n";
+        return false;
+    }
+    
+    if (order->getTotalPrice() <= 0) {
+        std::cerr << "Error: Invalid total price!\n";
+        return false;
+    }
+    
+    if (order->getDestinationCity().empty()) {
+        std::cerr << "Error: No destination city!\n";
+        return false;
+    }
+    
+    return true;
+}
+
+bool OrderManager::processOrder(const std::shared_ptr<Order>& order) {
+    if (!validateOrder(order)) {
+        return false;
+    }
+    
+    std::cout << "\nProcessing Order #" << order->getOrderId() << "...\n";
+    
+    if (!checkProductAvailability(order->getProducts())) {
+        std::cout << "Some products are out of stock!\n";
+        return false;
+    }
+    
+    if (!deductInventory(order)) {
+        std::cout << "Failed to deduct inventory!\n";
+        return false;
+    }
+    
+    for (const auto& product : order->getProducts()) {
+        if (product) {
+            product->incrementSoldCount();
+        }
+    }
+    
+    order->markAsDelivered();
+    completedOrders.push_back(order);
+    
+    totalOrdersProcessed++;
+    totalRevenue += order->getTotalPrice();
+    
+    std::cout << "Order #" << order->getOrderId() << " processed successfully!\n";
+    std::cout << "Revenue: $" << std::fixed << std::setprecision(2) << order->getTotalPrice() << "\n";
+    
+    return true;
+}
+
+bool OrderManager::processNextOrder() {
+    if (orderQueue.isEmpty()) {
+        std::cout << "No pending orders to process.\n";
+        return false;
+    }
+    
+    auto nextOrder = orderQueue.peek();
+    std::cout << "\nNext order in queue:\n";
+    nextOrder->displaySummary();
+    
+    char confirm;
+    std::cout << "Process this order? (y/n): ";
+    std::cin >> confirm;
+    
+    if (confirm == 'y' || confirm == 'Y') {
+        auto order = orderQueue.dequeue();
+        return processOrder(order);
+    }
+    
+    std::cout << "Order processing skipped.\n";
+    return false;
+}
+
+void OrderManager::processAllOrders() {
+    if (orderQueue.isEmpty()) {
+        std::cout << "No pending orders to process.\n";
+        return;
+    }
+    
+    int initialCount = orderQueue.size();
+    int successCount = 0;
+    
+    std::cout << "\n========================================\n";
+    std::cout << "   PROCESSING ALL ORDERS (" << initialCount << ")\n";
+    std::cout << "========================================\n";
+    
+    while (!orderQueue.isEmpty()) {
+        auto order = orderQueue.dequeue();
+        if (processOrder(order)) {
+            successCount++;
+        } 
+        else {
+            orderQueue.enqueue(order);
+        }
+        std::cout << "---\n";
+    }
+    
+    std::cout << "\nProcessing complete!\n";
+    std::cout << "Successful: " << successCount << "/" << initialCount << "\n";
+    std::cout << "Total Revenue: $" << std::fixed << std::setprecision(2) << totalRevenue << "\n";
+}
