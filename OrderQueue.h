@@ -38,6 +38,17 @@ public:
     void enqueue(const std::shared_ptr<Order>& order);
     std::shared_ptr<Order> dequeue();
     std::shared_ptr<Order> peek() const;
+    
+    bool isEmpty() const;
+    int size() const;
+    int getPendingCount() const;
+    int getTotalProcessed() const;
+    void clear();
+    
+    bool contains(int orderId) const;
+    std::shared_ptr<Order> findOrder(int orderId) const;
+    std::vector<std::shared_ptr<Order>> getOrdersByUser(const std::string& username) const;
+    std::vector<std::shared_ptr<Order>> getOrdersByDestination(const std::string& city) const;
 };
 
 #endif

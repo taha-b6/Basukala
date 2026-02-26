@@ -97,3 +97,70 @@ std::shared_ptr<Order> OrderQueue::peek() const {
     }
     return heap[0].order;
 }
+
+bool OrderQueue::isEmpty() const {
+    return heap.empty();
+}
+
+int OrderQueue::size() const {
+    return heap.size();
+}
+
+int OrderQueue::getPendingCount() const {
+    return heap.size();
+}
+
+int OrderQueue::getTotalProcessed() const {
+    return totalProcessed;
+}
+
+void OrderQueue::clear() {
+    heap.clear();
+    nextInsertionOrder = 0;
+}
+
+bool OrderQueue::contains(int orderId) const {
+    for (const auto& node : heap) {
+        if (node.order && node.order->getOrderId() == orderId) {
+            return true;
+        }
+    }
+    return false;
+}
+
+std::shared_ptr<Order> OrderQueue::findOrder(int orderId) const {
+    for (const auto& node : heap) {
+        if (node.order && node.order->getOrderId() == orderId) {
+            return node.order;
+        }
+    }
+    return nullptr;
+}
+
+std::vector<std::shared_ptr<Order>> OrderQueue::getOrdersByUser(const std::string& username) const {
+    std::vector<std::shared_ptr<Order>> userOrders;
+    
+    for (const auto& node : heap) {
+        if (node.order && node.order->getUsername() == username) {
+            userOrders.push_back(node.order);
+        }
+    }
+    
+    std::sort(userOrders.begin(), userOrders.end(), [](const std::shared_ptr<Order>& a, const std::shared_ptr<Order>& b) {
+            return a->getUserScore() > b->getUserScore();
+        });
+    
+    return userOrders;
+}
+
+std::vector<std::shared_ptr<Order>> OrderQueue::getOrdersByDestination(const std::string& city) const {
+    std::vector<std::shared_ptr<Order>> cityOrders;
+    
+    for (const auto& node : heap) {
+        if (node.order && node.order->getDestinationCity() == city) {
+            cityOrders.push_back(node.order);
+        }
+    }
+    
+    return cityOrders;
+}
