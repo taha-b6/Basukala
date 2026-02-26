@@ -56,3 +56,44 @@ int OrderQueue::leftChild(int index) const {
 int OrderQueue::rightChild(int index) const {
     return 2 * index + 2;
 }
+
+void OrderQueue::enqueue(const std::shared_ptr<Order>& order) {
+    if (!order) {
+        std::cerr << "Error: Cannot enqueue null order!\n";
+        return;
+    }
+    
+    order->setStatus(ORDER_PENDING);
+    
+    heap.push_back(HeapNode(order, nextInsertionOrder++));
+    heapifyUp(heap.size() - 1);
+    
+    std::cout << "Order #" << order->getOrderId() << " added to queue (Priority Score: " << order->getUserScore() << ", Position: " << size() << ")\n";
+}
+
+std::shared_ptr<Order> OrderQueue::dequeue() {
+    if (isEmpty()) {
+        return nullptr;
+    }
+    
+    std::shared_ptr<Order> highestPriority = heap[0].order;
+    
+    heap[0] = heap.back();
+    heap.pop_back();
+    
+    if (!isEmpty()) {
+        heapifyDown(0);
+    }
+    
+    totalProcessed++;
+    highestPriority->markAsDelivered();
+    
+    return highestPriority;
+}
+
+std::shared_ptr<Order> OrderQueue::peek() const {
+    if (isEmpty()) {
+        return nullptr;
+    }
+    return heap[0].order;
+}

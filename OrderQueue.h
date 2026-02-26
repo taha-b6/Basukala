@@ -34,6 +34,10 @@ private:
     
 public:
     OrderQueue();
+    
+    void enqueue(const std::shared_ptr<Order>& order);
+    std::shared_ptr<Order> dequeue();
+    std::shared_ptr<Order> peek() const;
 };
 
 #endif
