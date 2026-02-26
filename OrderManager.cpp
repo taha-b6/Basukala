@@ -144,3 +144,38 @@ bool OrderManager::refundPayment(const std::shared_ptr<User>& user, const std::s
     std::cout << "Refund of $" << std::fixed << std::setprecision(2) << order->getTotalPrice() << " issued to " << user->getUsername() << "\n";
     return true;
 }
+
+bool OrderManager::finalizeOrder(const std::shared_ptr<Order>& order) {
+    if (!order) {
+        return false;
+    }
+    
+    orderQueue.enqueue(order);
+    
+    std::cout << "Order #" << order->getOrderId() << " finalized and added to delivery queue.\n";
+    std::cout << "Priority Score: " << order->getUserScore() << "\n";
+    
+    return true;
+}
+
+bool OrderManager::cancelOrder(int orderId) {
+    if (orderQueue.cancelOrder(orderId)) {
+        std::cout << "Order #" << orderId << " cancelled successfully.\n";
+        return true;
+    }
+    
+    for (auto it = completedOrders.begin(); it != completedOrders.end(); ++it) {
+        if ((*it)->getOrderId() == orderId) {
+            (*it)->markAsCancelled();
+            
+            restoreInventory(*it);
+            
+            completedOrders.erase(it);
+            std::cout << "Order #" << orderId << " cancelled and removed from completed orders.\n";
+            return true;
+        }
+    }
+    
+    std::cout << "Order #" << orderId << " not found.\n";
+    return false;
+}

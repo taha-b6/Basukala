@@ -32,6 +32,9 @@ public:
 
     bool processPayment(const std::shared_ptr<User>& user, const std::shared_ptr<Order>& order);
     bool refundPayment(const std::shared_ptr<User>& user, const std::shared_ptr<Order>& order);
+
+    bool finalizeOrder(const std::shared_ptr<Order>& order);
+    bool cancelOrder(int orderId);
 };
 
 #endif
