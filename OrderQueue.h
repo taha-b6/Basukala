@@ -53,6 +53,11 @@ public:
     void displayAllOrders() const;
     void displayPendingOrders() const;
     void displayQueueStats() const;
+
+    double getTotalQueueValue() const;
+    int getHighestScore() const;
+    double getAverageScore() const;
+    int getOrderCountByStatus(OrderStatus status) const;
 };
 
 #endif

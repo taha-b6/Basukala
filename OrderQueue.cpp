@@ -251,3 +251,51 @@ void OrderQueue::displayQueueStats() const {
     std::cout << "Medium (" << medium << ")\n";
     std::cout << "Low (" << low << ")\n";
 }
+
+double OrderQueue::getTotalQueueValue() const {
+    double total = 0.0;
+    for (const auto& node : heap) {
+        if (node.order) {
+            total += node.order->getTotalPrice();
+        }
+    }
+    return total;
+}
+
+int OrderQueue::getHighestScore() const {
+    if (isEmpty()) {
+        return 0;
+    }
+    
+    int highest = 0;
+    for (const auto& node : heap) {
+        if (node.order && node.order->getUserScore() > highest) {
+            highest = node.order->getUserScore();
+        }
+    }
+    return highest;
+}
+
+double OrderQueue::getAverageScore() const {
+    if (isEmpty()) {
+        return 0.0;
+    }
+    
+    int total = 0;
+    for (const auto& node : heap) {
+        if (node.order) {
+            total += node.order->getUserScore();
+        }
+    }
+    return (static_cast<double>(total) / heap.size());
+}
+
+int OrderQueue::getOrderCountByStatus(OrderStatus status) const {
+    int count = 0;
+    for (const auto& node : heap) {
+        if (node.order && node.order->getStatus() == status) {
+            count++;
+        }
+    }
+    return count;
+}
