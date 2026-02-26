@@ -11,6 +11,7 @@ private:
     struct HeapNode {
         std::shared_ptr<Order> order;
         int insertionOrder; 
+        
         HeapNode(std::shared_ptr<Order> o, int insertOrder) : order(o), insertionOrder(insertOrder) {}
         
         bool operator<(const HeapNode& other) const {
@@ -23,7 +24,14 @@ private:
     
     std::vector<HeapNode> heap;
     int nextInsertionOrder; 
-    int totalProcessed; 
+    int totalProcessed;
+    
+    void heapifyUp(int index);
+    void heapifyDown(int index);
+    int parent(int index) const;
+    int leftChild(int index) const;
+    int rightChild(int index) const;
+    
 public:
     OrderQueue();
 };
