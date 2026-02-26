@@ -49,6 +49,10 @@ public:
     std::shared_ptr<Order> findOrder(int orderId) const;
     std::vector<std::shared_ptr<Order>> getOrdersByUser(const std::string& username) const;
     std::vector<std::shared_ptr<Order>> getOrdersByDestination(const std::string& city) const;
+
+    void displayAllOrders() const;
+    void displayPendingOrders() const;
+    void displayQueueStats() const;
 };
 
 #endif

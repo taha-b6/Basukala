@@ -164,3 +164,90 @@ std::vector<std::shared_ptr<Order>> OrderQueue::getOrdersByDestination(const std
     
     return cityOrders;
 }
+
+void OrderQueue::displayAllOrders() const {
+    if (isEmpty()) {
+        std::cout << "No orders in the queue.\n";
+        return;
+    }
+    
+    std::cout << "\n========================================\n";
+    std::cout << "     ORDER QUEUE (" << size() << " pending orders)\n";
+    std::cout << "========================================\n";
+    
+    std::vector<HeapNode> sortedHeap = heap;
+    std::sort(sortedHeap.begin(), sortedHeap.end(),
+        [](const HeapNode& a, const HeapNode& b) {
+            if (a.order->getUserScore() != b.order->getUserScore()) {
+                return a.order->getUserScore() > b.order->getUserScore();
+            }
+            return a.insertionOrder < b.insertionOrder;
+        });
+    
+    std::cout << std::left << std::setw(10) << "ORDER #" << std::setw(15) << "CUSTOMER" << std::setw(10) << "SCORE" << std::setw(20) << "DESTINATION" << std::setw(10) << "ITEMS" << std::setw(12) << "PRIORITY" << "\n";
+    std::cout << std::string(77, '-') << "\n";
+    
+    for (size_t i = 0; i < sortedHeap.size(); ++i) {
+        const auto& node = sortedHeap[i];
+        if (node.order) {
+            std::string priority;
+            if (node.order->getUserScore() >= 200) {
+                priority = "CRITICAL";
+            }
+            else if (node.order->getUserScore() >= 100) {
+                priority = "HIGH";
+            }
+            else if (node.order->getUserScore() >= 50) {
+                priority = "MEDIUM";
+            }
+            else {
+                priority = "LOW";
+            }
+            
+            std::cout << std::left << std::setw(10) << ("#" + std::to_string(node.order->getOrderId())) << std::setw(15) << node.order->getUsername() << std::setw(10) << node.order->getUserScore() << std::setw(20) << node.order->getDestinationCity() << std::setw(10) << node.order->getProductCount() << std::setw(12) << priority << "\n";
+        }
+    }
+    
+    displayQueueStats();
+}
+
+void OrderQueue::displayPendingOrders() const {
+    if (isEmpty()) {
+        std::cout << "No pending orders.\n";
+        return;
+    }
+    
+    std::cout << "\nPENDING ORDERS (" << size() << "):\n";
+    for (size_t i = 0; i < heap.size(); ++i) {
+        if (heap[i].order) {
+            std::cout << "  " << (i + 1) << ". ";
+            heap[i].order->displaySummary();
+        }
+    }
+}
+
+void OrderQueue::displayQueueStats() const {
+    std::cout << "\nQUEUE STATISTICS:\n";
+    std::cout << "Pending Orders: " << size() << "\n";
+    std::cout << "Total Processed: " << totalProcessed << "\n";
+    std::cout << "Total Value: $" << std::fixed << std::setprecision(2) << getTotalQueueValue() << "\n";
+    std::cout << "Highest Score: " << getHighestScore() << "\n";
+    std::cout << "Average Score: " << std::fixed << std::setprecision(1) << getAverageScore() << "\n";
+    
+    int critical = 0, high = 0, medium = 0, low = 0;
+    for (const auto& node : heap) {
+        if (node.order) {
+            int score = node.order->getUserScore();
+            if (score >= 200) critical++;
+            else if (score >= 100) high++;
+            else if (score >= 50) medium++;
+            else low++;
+        }
+    }
+    
+    std::cout << "Priority Distribution:\n";
+    std::cout << "Critical (" << critical << ")\n";
+    std::cout << "High (" << high << ")\n";
+    std::cout << "Medium (" << medium << ")\n";
+    std::cout << "Low (" << low << ")\n";
+}
