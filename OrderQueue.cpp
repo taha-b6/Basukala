@@ -328,3 +328,83 @@ bool OrderQueue::cancelOrder(int orderId) {
     }
     return false;
 }
+
+void OrderQueue::saveToFile(const std::string& filename) const {
+    std::ofstream file(filename);
+    if (!file.is_open()) {
+        std::cerr << "Error: Cannot open file for writing: " << filename << "\n";
+        return;
+    }
+    
+    file << totalProcessed << "\n";
+    file << nextInsertionOrder << "\n";
+    file << heap.size() << "\n";
+    
+    for (const auto& node : heap) {
+        if (node.order) {
+            file << node.order->toFileString() << "\n";
+            file << node.insertionOrder << "\n";
+        }
+    }
+    
+    file.close();
+    std::cout << "Order queue saved to " << filename << "\n";
+}
+
+void OrderQueue::loadFromFile(const std::string& filename) {
+    std::ifstream file(filename);
+    if (!file.is_open()) {
+        std::cerr << "Error: Cannot open file for reading: " << filename << "\n";
+        return;
+    }
+    
+    clear();
+    
+    file >> totalProcessed;
+    file >> nextInsertionOrder;
+    
+    int heapSize;
+    file >> heapSize;
+    
+    for (int i = 0; i < heapSize; ++i) {
+        std::string line;
+        file.ignore();
+        std::getline(file, line);
+        
+        int insertionOrder;
+        file >> insertionOrder;
+        
+        auto order = Order::fromFileString(line);
+        if (order) {
+            heap.push_back(HeapNode(order, insertionOrder));
+        }
+    }
+    
+    for (int i = heap.size() / 2 - 1; i >= 0; --i) {
+        heapifyDown(i);
+    }
+    
+    file.close();
+    std::cout << "Order queue loaded from " << filename << "\n";
+}
+
+std::vector<std::shared_ptr<Order>> OrderQueue::dequeueAll() {
+    std::vector<std::shared_ptr<Order>> allOrders;
+    
+    while (!isEmpty()) {
+        allOrders.push_back(dequeue());
+    }
+    
+    return allOrders;
+}
+
+std::vector<std::shared_ptr<Order>> OrderQueue::dequeueN(int n) {
+    std::vector<std::shared_ptr<Order>> orders;
+    
+    int count = std::min(n, size());
+    for (int i = 0; i < count; ++i) {
+        orders.push_back(dequeue());
+    }
+    
+    return orders;
+}

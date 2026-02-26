@@ -61,6 +61,12 @@ public:
 
     bool removeOrder(int orderId);
     bool cancelOrder(int orderId);
+    
+    void saveToFile(const std::string& filename) const;
+    void loadFromFile(const std::string& filename);
+    
+    std::vector<std::shared_ptr<Order>> dequeueAll();
+    std::vector<std::shared_ptr<Order>> dequeueN(int n);
 };
 
 #endif
