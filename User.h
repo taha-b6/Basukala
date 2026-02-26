@@ -4,8 +4,6 @@
 #include <string>
 #include <vector>
 #include <memory>
-#include <sstream>
-#include <functional> // برای std::hash
 
 class Order;
 
@@ -17,22 +15,23 @@ enum UserType {
 class User {
 private:
     std::string username;
-    size_t hashedPassword;
+    std::string password;
     double balance;
     int score;
     UserType userType;
-
-    size_t hashPassword(const std::string& password) const;
+    std::vector<std::shared_ptr<Order>> orderHistory;
 
 public:
     User();
     User(const std::string& username, const std::string& password, double initialBalance = 0.0, int initialScore = 0, UserType type = USER_REGULAR);
 
     std::string getUsername() const;
-    size_t getHashedPassword() const; 
+    std::string getPassword() const;
     double getBalance() const;
     int getScore() const;
     UserType getUserType() const;
+    const std::vector<std::shared_ptr<Order>>& getOrderHistory() const;
+    size_t getOrderCount() const;
     
     void setBalance(double newBalance);
     void setScore(int newScore);
@@ -42,11 +41,21 @@ public:
     bool decreaseBalance(double amount);
     bool canAfford(double amount) const;
 
+    void addOrderToHistory(const std::shared_ptr<Order>& order);
+    void clearOrderHistory();
+
     void increaseScore(int points);
     void decreaseScore(int points);
     
     bool checkPassword(const std::string& pwd) const; 
 
+    void displayInfo() const;
+    void displayOrderHistory() const;
+    void displaySummary() const;
+
+    bool operator==(const User& other) const;
+    bool operator!=(const User& other) const;
+    bool operator<(const User& other) const;
 };
 
 #endif
