@@ -116,3 +116,31 @@ void OrderManager::processAllOrders() {
     std::cout << "Successful: " << successCount << "/" << initialCount << "\n";
     std::cout << "Total Revenue: $" << std::fixed << std::setprecision(2) << totalRevenue << "\n";
 }
+
+bool OrderManager::processPayment(const std::shared_ptr<User>& user, const std::shared_ptr<Order>& order) {
+    if (!user || !order) {
+        return false;
+    }
+    
+    double amount = order->getTotalPrice();
+    
+    if (user->canAfford(amount)) {
+        if (user->decreaseBalance(amount)) {
+            std::cout << "Payment of $" << std::fixed << std::setprecision(2) << amount << " processed successfully.\n";
+            return true;
+        }
+    }
+    
+    std::cout << "Payment failed: Insufficient balance!\n";
+    return false;
+}
+
+bool OrderManager::refundPayment(const std::shared_ptr<User>& user, const std::shared_ptr<Order>& order) {
+    if (!user || !order) {
+        return false;
+    }
+    
+    user->increaseBalance(order->getTotalPrice());
+    std::cout << "Refund of $" << std::fixed << std::setprecision(2) << order->getTotalPrice() << " issued to " << user->getUsername() << "\n";
+    return true;
+}
