@@ -41,6 +41,19 @@ public:
     std::vector<std::shared_ptr<Order>> getOrdersByStatus(OrderStatus status) const;
     std::vector<std::shared_ptr<Order>> getPendingOrders() const;
     std::vector<std::shared_ptr<Order>> getCompletedOrders() const;
+    
+    void displayOrderStatistics() const;
+    void displayCompletedOrders() const;
+    void displayUserOrderHistory(const std::string& username) const;
+    
+    double getTotalRevenue() const;
+    int getTotalOrdersCount() const;
+    int getPendingOrdersCount() const;
+    
+    void saveToFile(const std::string& filename) const;
+    void loadFromFile(const std::string& filename);
+    
+    void clearCompletedOrders();
 };
 
 #endif

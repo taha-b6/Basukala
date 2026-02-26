@@ -242,3 +242,130 @@ std::vector<std::shared_ptr<Order>> OrderManager::getPendingOrders() const {
 std::vector<std::shared_ptr<Order>> OrderManager::getCompletedOrders() const {
     return completedOrders;
 }
+
+void OrderManager::displayOrderStatistics() const {
+    std::cout << "\n========================================\n";
+    std::cout << "         ORDER SYSTEM STATISTICS\n";
+    std::cout << "========================================\n";
+    
+    std::cout << "Overall Statistics:\n";
+    std::cout << "Total Orders Processed: " << totalOrdersProcessed << "\n";
+    std::cout << "Total Revenue: $" << std::fixed << std::setprecision(2) << totalRevenue << "\n";
+    std::cout << "Average Order Value: $" << (totalOrdersProcessed > 0 ? totalRevenue / totalOrdersProcessed : 0) << "\n\n";
+    
+    std::cout << "Queue Status:\n";
+    orderQueue.displayQueueStats();
+    
+    std::cout << "\nCompleted Orders: " << completedOrders.size() << "\n";
+    
+    if (!completedOrders.empty()) {
+        double completedRevenue = 0.0;
+        for (const auto& order : completedOrders) {
+            completedRevenue += order->getTotalPrice();
+        }
+        std::cout << "Completed Revenue: $" << std::fixed << std::setprecision(2) << completedRevenue << "\n";
+    }
+}
+
+void OrderManager::displayCompletedOrders() const {
+    if (completedOrders.empty()) {
+        std::cout << "No completed orders.\n";
+        return;
+    }
+    
+    std::cout << "\n========================================\n";
+    std::cout << "       COMPLETED ORDERS (" << completedOrders.size() << ")\n";
+    std::cout << "========================================\n";
+    
+    for (const auto& order : completedOrders) {
+        order->displaySummary();
+    }
+}
+
+void OrderManager::displayUserOrderHistory(const std::string& username) const {
+    auto orders = getOrdersByUser(username);
+    
+    if (orders.empty()) {
+        std::cout << "No orders found for user '" << username << "'.\n";
+        return;
+    }
+    
+    std::cout << "\n========================================\n";
+    std::cout << "   ORDER HISTORY - " << username << " (" << orders.size() << " orders)\n";
+    std::cout << "========================================\n";
+    
+    double totalSpent = 0.0;
+    for (const auto& order : orders) {
+        order->displaySummary();
+        totalSpent += order->getTotalPrice();
+    }
+    
+    std::cout << "\nTotal Spent: $" << std::fixed << std::setprecision(2) << totalSpent << "\n";
+}
+
+double OrderManager::getTotalRevenue() const {
+    return totalRevenue;
+}
+
+int OrderManager::getTotalOrdersCount() const {
+    return totalOrdersProcessed;
+}
+
+int OrderManager::getPendingOrdersCount() const {
+    return orderQueue.size();
+}
+
+void OrderManager::saveToFile(const std::string& filename) const {
+    std::ofstream file(filename);
+    if (!file.is_open()) {
+        std::cerr << "Error: Cannot open file for writing: " << filename << "\n";
+        return;
+    }
+    
+    file << totalOrdersProcessed << "\n";
+    file << totalRevenue << "\n";
+    file << completedOrders.size() << "\n";
+    
+    for (const auto& order : completedOrders) {
+        file << order->toFileString() << "\n";
+    }
+    
+    file.close();
+    orderQueue.saveToFile(filename);
+    
+    std::cout << "Order manager data saved to " << filename << "\n";
+}
+
+void OrderManager::loadFromFile(const std::string& filename) {
+    std::ifstream file(filename);
+    if (!file.is_open()) {
+        std::cerr << "Error: Cannot open file for reading: " << filename << "\n";
+        return;
+    }
+    
+    file >> totalOrdersProcessed;
+    file >> totalRevenue;
+    
+    int completedCount;
+    file >> completedCount;
+    
+    for (int i = 0; i < completedCount; ++i) {
+        std::string line;
+        file.ignore();
+        std::getline(file, line);
+        auto order = Order::fromFileString(line);
+        if (order) {
+            completedOrders.push_back(order);
+        }
+    }
+    
+    file.close();
+    orderQueue.loadFromFile(filename);
+    
+    std::cout << "Order manager data loaded from " << filename << "\n";
+}
+
+void OrderManager::clearCompletedOrders() {
+    completedOrders.clear();
+    std::cout << "Completed orders cleared.\n";
+}
