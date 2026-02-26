@@ -35,6 +35,12 @@ public:
 
     bool finalizeOrder(const std::shared_ptr<Order>& order);
     bool cancelOrder(int orderId);
+
+    std::shared_ptr<Order> getOrderById(int orderId) const;
+    std::vector<std::shared_ptr<Order>> getOrdersByUser(const std::string& username) const;
+    std::vector<std::shared_ptr<Order>> getOrdersByStatus(OrderStatus status) const;
+    std::vector<std::shared_ptr<Order>> getPendingOrders() const;
+    std::vector<std::shared_ptr<Order>> getCompletedOrders() const;
 };
 
 #endif

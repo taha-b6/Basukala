@@ -179,3 +179,66 @@ bool OrderManager::cancelOrder(int orderId) {
     std::cout << "Order #" << orderId << " not found.\n";
     return false;
 }
+
+std::shared_ptr<Order> OrderManager::getOrderById(int orderId) const {
+    auto order = orderQueue.findOrder(orderId);
+    if (order) {
+        return order;
+    }
+    
+    for (const auto& o : completedOrders) {
+        if (o->getOrderId() == orderId) {
+            return o;
+        }
+    }
+    
+    return nullptr;
+}
+
+std::vector<std::shared_ptr<Order>> OrderManager::getOrdersByUser(const std::string& username) const {
+    std::vector<std::shared_ptr<Order>> userOrders;
+    
+    auto queueOrders = orderQueue.getOrdersByUser(username);
+    userOrders.insert(userOrders.end(), queueOrders.begin(), queueOrders.end());
+    
+    for (const auto& order : completedOrders) {
+        if (order->getUsername() == username) {
+            userOrders.push_back(order);
+        }
+    }
+    
+    std::sort(userOrders.begin(), userOrders.end(), [](const std::shared_ptr<Order>& a, const std::shared_ptr<Order>& b) {
+            return a->getOrderTime() > b->getOrderTime();
+        });
+    
+    return userOrders;
+}
+
+std::vector<std::shared_ptr<Order>> OrderManager::getOrdersByStatus(OrderStatus status) const {
+    std::vector<std::shared_ptr<Order>> statusOrders;
+    
+    if (status == ORDER_PENDING) {
+        return getPendingOrders();
+    }
+    
+    for (const auto& order : completedOrders) {
+        if (order->getStatus() == status) {
+            statusOrders.push_back(order);
+        }
+    }
+    
+    return statusOrders;
+}
+
+std::vector<std::shared_ptr<Order>> OrderManager::getPendingOrders() const {
+    std::vector<std::shared_ptr<Order>> pending;
+    
+    auto queueOrders = orderQueue.getOrdersByStatus(ORDER_PENDING);
+    pending.insert(pending.end(), queueOrders.begin(), queueOrders.end());
+    
+    return pending;
+}
+
+std::vector<std::shared_ptr<Order>> OrderManager::getCompletedOrders() const {
+    return completedOrders;
+}
