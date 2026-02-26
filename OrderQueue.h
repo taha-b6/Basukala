@@ -58,6 +58,9 @@ public:
     int getHighestScore() const;
     double getAverageScore() const;
     int getOrderCountByStatus(OrderStatus status) const;
+
+    bool removeOrder(int orderId);
+    bool cancelOrder(int orderId);
 };
 
 #endif

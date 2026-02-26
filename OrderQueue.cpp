@@ -299,3 +299,32 @@ int OrderQueue::getOrderCountByStatus(OrderStatus status) const {
     }
     return count;
 }
+
+bool OrderQueue::removeOrder(int orderId) {
+    for (size_t i = 0; i < heap.size(); ++i) {
+        if (heap[i].order && heap[i].order->getOrderId() == orderId) {
+            heap[i] = heap.back();
+            heap.pop_back();
+            
+            if (i < heap.size()) {
+                heapifyDown(i);
+                heapifyUp(i);
+            }
+            
+            std::cout << "Order #" << orderId << " removed from queue.\n";
+            return true;
+        }
+    }
+    
+    std::cout << "Order #" << orderId << " not found in queue.\n";
+    return false;
+}
+
+bool OrderQueue::cancelOrder(int orderId) {
+    auto order = findOrder(orderId);
+    if (order) {
+        order->markAsCancelled();
+        return removeOrder(orderId);
+    }
+    return false;
+}
