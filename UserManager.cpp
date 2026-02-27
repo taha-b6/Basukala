@@ -176,3 +176,76 @@ void UserManager::displayCurrentUserInfo() const {
         std::cout << "No user logged in.\n";
     }
 }
+
+bool UserManager::authenticateUser(const std::string& username, const std::string& password) const {
+    auto user = getUser(username);
+    if (user) {
+        return user->checkPassword(password);
+    }
+    return false;
+}
+
+void UserManager::updateUserScore(const std::string& username, int points) {
+    auto user = getUser(username);
+    if (user) {
+        user->increaseScore(points);
+        std::cout << "User '" << username << "' score increased by " << points << " (New score: " << user->getScore() << ")\n";
+    }
+}
+
+void UserManager::saveToFile(const std::string& filename) const {
+    std::ofstream file(filename);
+    if (!file.is_open()) {
+        std::cerr << "Error: Cannot open file for writing: " << filename << "\n";
+        return;
+    }
+    
+    auto users = getAllUsers();
+    file << users.size() << "\n";
+    
+    for (const auto& user : users) {
+        if (user) {
+            file << user->getUsername() << "\n";
+            file << user->getPassword() << "\n";
+            file << user->getBalance() << " " << user->getScore() << " " << user->getUserType() << "\n";
+            file << user->getOrderCount() << "\n";
+        }
+    }
+    
+    file.close();
+    std::cout << "User data saved to " << filename << "\n";
+}
+
+void UserManager::loadFromFile(const std::string& filename) {
+    std::ifstream file(filename);
+    if (!file.is_open()) {
+        std::cerr << "Error: Cannot open file for reading: " << filename << "\n";
+        return;
+    }
+    
+    int userCount;
+    file >> userCount;
+    
+    for (int i = 0; i < userCount; i++) {
+        std::string username, password;
+        double balance;
+        int score, userTypeInt, orderCount;
+        
+        file.ignore();
+        std::getline(file, username);
+        std::getline(file, password);
+        file >> balance >> score >> userTypeInt;
+        file >> orderCount;
+        
+        for (int j = 0; j < orderCount; j++) {
+            std::string temp;
+            std::getline(file, temp);
+        }
+        
+        auto user = std::make_shared<User>(username, password, balance, score, static_cast<UserType>(userTypeInt));
+        userTable.insert(username, user);
+    }
+    
+    file.close();
+    std::cout << "User data loaded from " << filename << "\n";
+}

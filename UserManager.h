@@ -39,6 +39,12 @@ public:
 
     void displayAllUsers() const;
     void displayCurrentUserInfo() const;
+
+    bool authenticateUser(const std::string& username, const std::string& password) const;
+    void updateUserScore(const std::string& username, int points) ;
+
+    void saveToFile(const std::string& filename) const;
+    void loadFromFile(const std::string& filename);
 };
 
 #endif
