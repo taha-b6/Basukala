@@ -27,6 +27,15 @@ public:
     bool loginUser(const std::string& username, const std::string& password);
     bool loginAdmin(const std::string& username, const std::string& password);
     void logout();
+
+    bool userExists(const std::string& username) const;
+    std::shared_ptr<User> getUser(const std::string& username) const;
+    std::vector<std::shared_ptr<User>> getAllUsers() const;
+    bool deleteUser(const std::string& username);
+    
+    std::shared_ptr<User> getCurrentUser() const;
+    bool isAdminLoggedIn() const;
+    int getUserCount() const;
 };
 
 #endif

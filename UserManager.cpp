@@ -90,3 +90,53 @@ void UserManager::logout() {
         currentUser = nullptr;
     }
 }
+
+bool UserManager::userExists(const std::string& username) const {
+    return userTable.contains(username);
+}
+
+std::shared_ptr<User> UserManager::getUser(const std::string& username) const {
+    auto userPtr = userTable.get(username);
+    if (userPtr) {
+        return *userPtr;
+    }
+    return nullptr;
+}
+
+std::vector<std::shared_ptr<User>> UserManager::getAllUsers() const {
+    std::vector<std::shared_ptr<User>> users;
+    auto userPtrs = userTable.getValues();
+    
+    for (const auto& userPtr : userPtrs) {
+        users.push_back(userPtr);
+    }
+    
+    return users;
+}
+
+bool UserManager::deleteUser(const std::string& username) {
+    if (currentUser && currentUser->getUsername() == username) {
+        std::cout << "Cannot delete currently logged in user!\n";
+        return false;
+    }
+    
+    if (userTable.remove(username)) {
+        std::cout << "User '" << username << "' deleted successfully.\n";
+        return true;
+    }
+    
+    std::cout << "User '" << username << "' not found!\n";
+    return false;
+}
+
+std::shared_ptr<User> UserManager::getCurrentUser() const {
+    return currentUser;
+}
+
+bool UserManager::isAdminLoggedIn() const {
+    return adminLoggedIn;
+}
+
+int UserManager::getUserCount() const {
+    return userTable.size();
+}
