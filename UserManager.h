@@ -1,9 +1,32 @@
-#include "UserManager.h"
-#include <iostream>
-#include <iomanip>
-#include <fstream>
-#include <functional>
+#ifndef USERMANAGER_H
+#define USERMANAGER_H
 
-UserManager::UserManager() : adminLoggedIn(false) {}
+#include "HashTable.h"
+#include "User.h"
+#include <string>
+#include <vector>
+#include <memory>
 
-UserManager::~UserManager() {}
+class UserManager {
+private:
+    HashTable<std::string, std::shared_ptr<User>> userTable;
+    std::shared_ptr<User> currentUser;
+    
+    const std::string ADMIN_USERNAME = "admin";
+    const std::string ADMIN_PASSWORD = "admin123";
+    bool adminLoggedIn;
+    
+    size_t hashPassword(const std::string& password) const;
+    
+public:
+    UserManager();
+    ~UserManager();
+    
+    bool registerUser(const std::string& username, const std::string& password, double initialBalance = 0.0);
+    
+    bool loginUser(const std::string& username, const std::string& password);
+    bool loginAdmin(const std::string& username, const std::string& password);
+    void logout();
+};
+
+#endif
