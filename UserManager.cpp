@@ -140,3 +140,39 @@ bool UserManager::isAdminLoggedIn() const {
 int UserManager::getUserCount() const {
     return userTable.size();
 }
+
+void UserManager::displayAllUsers() const {
+    auto users = getAllUsers();
+    
+    if (users.empty()) {
+        std::cout << "No users registered.\n";
+        return;
+    }
+    
+    std::cout << "\n========================================\n";
+    std::cout << "       ALL REGISTERED USERS (" << users.size() << ")\n";
+    std::cout << "========================================\n";
+    
+    std::cout << std::left << std::setw(20) << "USERNAME" << std::setw(15) << "BALANCE" << std::setw(10) << "SCORE" << std::setw(10) << "ORDERS" << std::setw(12) << "TYPE" << "\n";
+    std::cout << std::string(67, '-') << "\n";
+    
+    for (const auto& user : users) {
+        if (user) {
+            std::cout << std::left << std::setw(20) << user->getUsername() << std::setw(15) << std::fixed << std::setprecision(2) << ("$" + std::to_string(user->getBalance())) << std::setw(10) << user->getScore() << std::setw(10) << user->getOrderCount() << std::setw(12) << (user->getUserType() == USER_ADMIN ? "ADMIN" : "REGULAR") << "\n";
+        }
+    }
+    
+    userTable.displayStats();
+}
+
+void UserManager::displayCurrentUserInfo() const {
+    if (currentUser) {
+        currentUser->displayInfo();
+    } 
+    else if (adminLoggedIn) {
+        std::cout << "Admin is currently logged in.\n";
+    } 
+    else {
+        std::cout << "No user logged in.\n";
+    }
+}

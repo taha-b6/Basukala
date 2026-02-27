@@ -36,6 +36,9 @@ public:
     std::shared_ptr<User> getCurrentUser() const;
     bool isAdminLoggedIn() const;
     int getUserCount() const;
+
+    void displayAllUsers() const;
+    void displayCurrentUserInfo() const;
 };
 
 #endif
